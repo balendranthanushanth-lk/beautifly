@@ -1,0 +1,49 @@
+# Pages CMS admin panel settings — https://pagescms.org
+media:
+  input: images
+  output: images
+
+content:
+  - name: site
+    label: Website content
+    type: file
+    path: data/site.json
+    format: json
+    fields:
+      - { name: shop_name, label: Shop name, type: string }
+      - { name: shop_tagline, label: Tagline next to name, type: string }
+      - { name: logo, label: Logo (upload), type: image }
+      - { name: hero_kicker, label: Small text above heading, type: string }
+      - { name: hero_title, label: Main heading, type: string }
+      - { name: hero_title_highlight, label: Heading highlight (pink italic), type: string }
+      - { name: hero_text, label: Intro paragraph, type: text }
+      - { name: hero_image, label: Top banner photo (optional), type: image }
+      - name: services
+        label: Services
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Service name, type: string }
+          - { name: description, label: Description, type: text }
+          - { name: price, label: Price, type: string }
+          - { name: photo, label: Photo (optional), type: image }
+      - name: gallery
+        label: Gallery photos (before/after, work samples)
+        type: object
+        list: true
+        fields:
+          - { name: image, label: Photo, type: image }
+          - { name: caption, label: Caption, type: string }
+      - { name: offer_enabled, label: "Show offer banner?", type: boolean }
+      - { name: offer_text, label: Offer text, type: string }
+      - { name: instagram, label: Instagram link, type: string }
+      - { name: instagram_handle, label: Instagram name, type: string }
+      - { name: facebook, label: Facebook link, type: string }
+      - { name: facebook_handle, label: Facebook name, type: string }
+      - { name: tiktok, label: TikTok link, type: string }
+      - { name: tiktok_handle, label: TikTok name, type: string }
+      - { name: whatsapp_number, label: "WhatsApp number (country code, no + or spaces, e.g. 94771234567)", type: string }
+      - { name: address, label: Address, type: text }
+      - { name: phone, label: Phone, type: string }
+      - { name: hours, label: Opening hours, type: string }
+      - { name: map_link, label: Google Maps link (optional), type: string }

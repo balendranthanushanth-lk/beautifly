@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beautifly Beautycare</title>
+<meta name="description" content="Beautifly Beautycare — hair, skin, bridal makeup, nails and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#2B1426;--plum2:#3D1F38;--berry:#7A2E5C;--gold:#C9A15B;--pink:#E7B7C8;--blush:#F7E1E7;--bg:#FBF4F2;--muted:#5E4657;--soft:#E6CFD6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--plum);font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}
+.serif{font-family:'Playfair Display',serif}
+.wrap{max-width:1180px;margin:0 auto}
+.kicker{margin:0;font-size:13px;letter-spacing:3px;text-transform:uppercase;font-weight:600}
+h2{margin:12px 0 40px;font-family:'Playfair Display',serif;font-size:clamp(34px,4.5vw,54px);line-height:1.1}
+section{padding:100px 24px}
+.dark{background:var(--plum);color:var(--bg)}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(43,20,38,.94);backdrop-filter:blur(8px);color:var(--bg);padding:14px 24px}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:42px;width:auto;border-radius:8px}
+.brand span{font-family:'Playfair Display',serif;font-size:22px;font-weight:700}
+.brand em{color:var(--gold);font-weight:500}
+nav{display:flex;flex-wrap:wrap;gap:22px;font-size:14px}
+nav a{color:#F0D9DF;text-decoration:none;position:relative}
+nav a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--gold);transition:width .3s}
+nav a:hover::after{width:100%}
+
+/* offer */
+.offer{background:var(--gold);color:var(--plum);text-align:center;padding:10px 16px;font-weight:600;font-size:14px}
+
+/* hero */
+.hero{position:relative;padding:110px 24px 130px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.28}
+.hero .wrap{position:relative}
+.hero h1{margin:0;font-family:'Playfair Display',serif;font-size:clamp(44px,7vw,92px);line-height:1.02;max-width:820px}
+.hero h1 em{color:var(--pink);font-weight:500}
+.hero p.lead{margin:26px 0 0;font-size:18px;line-height:1.6;color:var(--soft);max-width:560px}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+.btn{display:inline-block;padding:16px 30px;border-radius:999px;font-weight:600;text-decoration:none;font-size:15px;transition:transform .25s}
+.btn:hover{transform:translateY(-3px)}
+.btn-gold{background:var(--gold);color:var(--plum);animation:pulse 2.4s ease-out infinite}
+.btn-line{border:1.5px solid var(--pink);color:var(--bg)}
+.btn-berry{background:var(--berry);color:#fff;animation:pulse 2.4s ease-out infinite}
+.fly{position:absolute;animation:drift 7s ease-in-out infinite;pointer-events:none}
+.wing{transform-origin:50% 50%;animation:flap .5s ease-in-out infinite}
+
+/* marquee */
+.marquee{background:var(--gold);color:var(--plum);padding:16px 0;overflow:hidden;white-space:nowrap}
+.track{display:inline-flex;gap:48px;font-family:'Playfair Display',serif;font-size:22px;font-style:italic;animation:slide 30s linear infinite}
+
+/* services */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.card{background:#fff;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s}
+.card:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(74,22,56,.16)}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .6s}
+.card:hover img{transform:scale(1.06)}
+.card .body{padding:28px;display:flex;flex-direction:column;gap:12px;flex-grow:1}
+.icon{width:52px;height:52px;border-radius:16px;background:var(--blush);display:flex;align-items:center;justify-content:center}
+.card h3{margin:0;font-family:'Playfair Display',serif;font-size:23px}
+.card p{margin:0;font-size:15px;line-height:1.55;color:var(--muted)}
+.card .desc{flex-grow:1}
+.card .price{font-weight:600;color:var(--berry)}
+
+/* why */
+.why{background:var(--blush);padding:90px 24px}
+.why .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:36px}
+.why h3{margin:0 0 8px;font-size:18px}
+.why p{margin:0;line-height:1.6;color:var(--muted)}
+
+/* gallery */
+.gallery{columns:3 260px;column-gap:18px}
+.gallery figure{margin:0 0 18px;break-inside:avoid;border-radius:18px;overflow:hidden;position:relative}
+.gallery img{width:100%;display:block;transition:transform .6s}
+.gallery figure:hover img{transform:scale(1.05)}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;color:#fff;font-size:14px;background:linear-gradient(transparent,rgba(43,20,38,.85))}
+
+/* social */
+.soc{display:flex;align-items:center;gap:16px;padding:24px;border-radius:20px;background:var(--plum2);color:var(--bg);text-decoration:none;border:1px solid #5A3352;transition:transform .3s,border-color .3s}
+.soc:hover{transform:translateY(-6px);border-color:var(--gold)}
+.soc .dot{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.soc b{display:block;font-size:17px}
+.soc small{font-size:14px;color:var(--soft);word-break:break-word}
+
+/* contact */
+.contact-box{background:#fff;border-radius:28px;padding:clamp(32px,5vw,64px);display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px;align-items:center}
+.label{margin:0 0 4px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--berry);font-weight:600}
+.info p{margin:0;white-space:pre-line}
+.info>div{margin-bottom:18px}
+footer{background:var(--plum);color:var(--soft);padding:28px 24px;text-align:center;font-size:14px}
+
+/* floating whatsapp */
+.wa{position:fixed;right:20px;bottom:20px;width:60px;height:60px;border-radius:50%;background:#1E8E4E;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:60;animation:pulseg 2.4s ease-out infinite}
+
+/* animations */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.up{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes flap{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.35)}}
+@keyframes drift{0%,100%{transform:translate(0,0) rotate(-8deg)}50%{transform:translate(40px,-30px) rotate(6deg)}}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(201,161,91,.55)}50%{box-shadow:0 0 0 14px rgba(201,161,91,0)}}
+@keyframes pulseg{0%,100%{box-shadow:0 0 0 0 rgba(30,142,78,.5)}50%{box-shadow:0 0 0 16px rgba(30,142,78,0)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media (max-width:640px){#fly2{display:none}#fly1{top:24px!important;right:6%!important;transform:scale(.6)}nav{gap:14px;font-size:13px}section{padding:72px 20px}.hero{padding:80px 20px 100px}}
+</style>
+</head>
+<body>
+
+<div id="offer" class="offer" hidden></div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" id="brand"></a>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#gallery-sec" id="nav-gallery" hidden>Gallery</a>
+      <a href="#social">Social</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section id="top" class="hero dark">
+  <div class="hero-bg" id="hero-bg"></div>
+  <div class="fly" style="top:60px;right:12%" aria-hidden="true" id="fly1"></div>
+  <div class="fly" style="bottom:70px;left:6%;opacity:.5;animation-delay:-3s" aria-hidden="true" id="fly2"></div>
+  <div class="wrap">
+    <p class="kicker up" style="color:var(--gold);margin-bottom:18px" id="hero-kicker"></p>
+    <h1 class="up" style="animation-delay:.15s" id="hero-title"></h1>
+    <p class="lead up" style="animation-delay:.3s" id="hero-text"></p>
+    <div class="btns up" style="animation-delay:.45s">
+      <a class="btn btn-gold" id="book1" href="#contact">Book an appointment</a>
+      <a class="btn btn-line" href="#services">See our services</a>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section id="services">
+  <div class="wrap">
+    <p class="kicker" style="color:var(--berry)">Our services</p>
+    <h2>Everything you need to glow</h2>
+    <div class="grid" id="services-grid"></div>
+  </div>
+</section>
+
+<div class="why">
+  <div class="wrap">
+    <div class="reveal"><h2 style="margin:0;font-size:40px">Why clients love <em style="color:var(--berry)" id="why-name">Beautifly</em></h2></div>
+    <div class="reveal"><h3>Hygiene first</h3><p>Sanitised tools and fresh towels for every client, every time.</p></div>
+    <div class="reveal"><h3>Trusted products</h3><p>Quality skin and hair products chosen for your skin type.</p></div>
+    <div class="reveal"><h3>Bridal specialists</h3><p>Trial sessions and full-day packages for your big day.</p></div>
+  </div>
+</div>
+
+<section id="gallery-sec" hidden>
+  <div class="wrap">
+    <p class="kicker" style="color:var(--berry)">Our work</p>
+    <h2>Gallery</h2>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<section id="social" class="dark">
+  <div class="wrap">
+    <p class="kicker" style="color:var(--gold)">Follow the glow</p>
+    <h2 style="margin-bottom:14px">Find us on social media</h2>
+    <p style="margin:0 0 44px;color:var(--soft);font-size:17px;max-width:560px;line-height:1.6">Daily looks, before &amp; after transformations, offers and booking — all in one tap.</p>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px" id="socials"></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact-box reveal">
+    <div>
+      <h2 style="margin:0 0 16px;font-size:clamp(32px,4vw,48px)">Ready for your glow-up?</h2>
+      <p style="margin:0 0 28px;color:var(--muted);line-height:1.6">Message us on WhatsApp or call to book your slot. Walk-ins welcome when chairs are free.</p>
+      <a class="btn btn-berry" id="book2" href="#" target="_blank" rel="noopener">Book on WhatsApp</a>
+    </div>
+    <div class="info">
+      <div><p class="label">Address</p><p id="c-address"></p><p id="c-map"></p></div>
+      <div><p class="label">Phone</p><p><a id="c-phone" style="text-decoration:none"></a></p></div>
+      <div><p class="label">Opening hours</p><p id="c-hours"></p></div>
+    </div>
+  </div>
+</section>
+
+<footer id="footer"></footer>
+
+<a class="wa" id="wa-float" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.5 19zM9 9.5c.3 2.5 2.5 4.7 5 5l1-1.2-1.8-1-.8.8c-1-.4-1.8-1.2-2.2-2.2l.8-.8-1-1.8z"/></svg>
+</a>
+
+<script>
+const ICONS = {
+  'hair':'M6 3l12 18M18 3L6 21M6 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+  'facial':'M12 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM9 10h.01M15 10h.01M9 14c1.5 1.5 4.5 1.5 6 0',
+  'bridal':'M12 2l2.5 5 5.5.8-4 3.9.9 5.5L12 14.6 7.1 17.2l.9-5.5-4-3.9 5.5-.8z',
+  'makeup':'M8 21h8M12 17v4M7 3h10l-1 9a4 4 0 0 1-8 0z',
+  'nail':'M8 21V9a4 4 0 0 1 8 0v12M8 13h8',
+  'thread':'M3 12c3-4 6-4 9 0s6 4 9 0M3 7c3-3 6-3 9 0',
+  'mehendi':'M12 21c-4-3-7-6-7-10a7 7 0 0 1 14 0c0 4-3 7-7 10zM12 8v6M9 11h6',
+  'spa':'M4 14h16M6 14c0 4 3 6 6 6s6-2 6-6M9 4c0 2 2 2 2 4M14 4c0 2 2 2 2 4'
+};
+function pickIcon(name){
+  const n=(name||'').toLowerCase();
+  if(n.includes('bridal'))return ICONS.bridal;
+  if(n.includes('spa')||n.includes('treat'))return ICONS.spa;
+  if(n.includes('hair'))return ICONS.hair;
+  if(n.includes('facial')||n.includes('skin')||n.includes('clean'))return ICONS.facial;
+  if(n.includes('nail')||n.includes('mani')||n.includes('pedi'))return ICONS.nail;
+  if(n.includes('thread')||n.includes('wax')||n.includes('brow'))return ICONS.thread;
+  if(n.includes('mehendi')||n.includes('henna'))return ICONS.mehendi;
+  return ICONS.makeup;
+}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>{u=String(u||'').trim();return /^(https?:|mailto:|tel:)/i.test(u)||/^[\w\-./]+$/.test(u)?u:'';};
+const img=p=>{p=String(p||'').trim().replace(/^\//,'');return safeUrl(p);};
+const bfly=(size,a,b,dur)=>`<svg width="${size}" height="${size}" viewBox="0 0 40 40"><g class="wing" style="animation-duration:${dur}s"><path d="M20 20C10 4 2 10 6 18c2 4 8 4 14 2z" fill="${a}"/><path d="M20 20C30 4 38 10 34 18c-2 4-8 4-14 2z" fill="${a}"/><path d="M20 20c-8 6-10 14-4 13 3-1 4-7 4-13z" fill="${b}"/><path d="M20 20c8 6 10 14 4 13-3-1-4-7-4-13z" fill="${b}"/></g></svg>`;
+const $=id=>document.getElementById(id);
+
+fetch('data/site.json?v='+Date.now()).then(r=>r.json()).then(d=>{
+  const name=d.shop_name||'Beautifly', tag=d.shop_tagline||'';
+  document.title=name+' '+tag;
+  $('brand').innerHTML=(img(d.logo)?`<img src="${esc(img(d.logo))}" alt="${esc(name)} logo">`:bfly(34,'#C9A15B','#E7B7C8',.5))+`<span>${esc(name)} <em>${esc(tag)}</em></span>`;
+  $('why-name').textContent=name;
+  $('fly1').innerHTML=bfly(90,'#C9A15B','#E7B7C8',.5);
+  $('fly2').innerHTML=bfly(54,'#E7B7C8','#C9A15B',.7);
+  if(d.offer_enabled&&d.offer_text){$('offer').textContent=d.offer_text;$('offer').hidden=false;}
+  $('hero-kicker').textContent=d.hero_kicker||'';
+  $('hero-title').innerHTML=`${esc(d.hero_title)} <em>${esc(d.hero_title_highlight)}</em>`;
+  $('hero-text').textContent=d.hero_text||'';
+  if(img(d.hero_image))$('hero-bg').style.backgroundImage=`url("${img(d.hero_image)}")`;
+
+  const services=d.services||[];
+  const items=services.map(s=>`<span>${esc(s.name)} ✦</span>`).join('');
+  $('track').innerHTML=items+items;
+  $('services-grid').innerHTML=services.map((s,i)=>`
+    <article class="card reveal" style="transition-delay:${(i%4)*0.08}s">
+      ${img(s.photo)?`<div style="overflow:hidden"><img src="${esc(img(s.photo))}" alt="${esc(s.name)}" loading="lazy"></div>`:''}
+      <div class="body">
+        ${img(s.photo)?'':`<div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7A2E5C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${pickIcon(s.name)}"/></svg></div>`}
+        <h3>${esc(s.name)}</h3>
+        <p class="desc">${esc(s.description)}</p>
+        ${s.price?`<p class="price">${esc(s.price)}</p>`:''}
+      </div>
+    </article>`).join('');
+
+  const gal=(d.gallery||[]).filter(g=>img(g.image));
+  if(gal.length){
+    $('gallery-sec').hidden=false;$('nav-gallery').hidden=false;
+    $('gallery').innerHTML=gal.map(g=>`<figure class="reveal"><img src="${esc(img(g.image))}" alt="${esc(g.caption||'Our work')}" loading="lazy">${g.caption?`<figcaption>${esc(g.caption)}</figcaption>`:''}</figure>`).join('');
+  }
+
+  const wa=String(d.whatsapp_number||'').replace(/\D/g,'');
+  const waLink=wa?`https://wa.me/${wa}?text=${encodeURIComponent('Hi '+name+', I would like to book an appointment.')}`:'#contact';
+  [$('book1'),$('book2'),$('wa-float')].forEach(a=>{a.href=waLink;});
+  if(!wa)$('wa-float').hidden=true;
+
+  const socials=[
+    ['Instagram',d.instagram,d.instagram_handle,'#C13584','M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM17.5 6.5h.01'],
+    ['Facebook',d.facebook,d.facebook_handle,'#1877F2','M15 3h-2a4 4 0 0 0-4 4v3H6v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z'],
+    ['TikTok',d.tiktok,d.tiktok_handle,'#111111','M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 3 2.5 5 5.5 5.2'],
+    ['WhatsApp',wa?waLink:'',d.phone,'#1E8E4E','M4 20l1.4-4.2A8 8 0 1 1 8.5 19zM9 9.5c.3 2.5 2.5 4.7 5 5l1-1.2-1.8-1-.8.8c-1-.4-1.8-1.2-2.2-2.2l.8-.8-1-1.8z']
+  ].filter(s=>safeUrl(s[1]));
+  $('socials').innerHTML=socials.map((s,i)=>`
+    <a class="soc reveal" style="transition-delay:${i*0.08}s" href="${esc(safeUrl(s[1]))}" target="_blank" rel="noopener">
+      <span class="dot" style="background:${s[3]}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${s[4]}"/></svg></span>
+      <span><b>${s[0]}</b><small>${esc(s[2])}</small></span>
+    </a>`).join('');
+
+  $('c-address').textContent=d.address||'';
+  if(safeUrl(d.map_link))$('c-map').innerHTML=`<a href="${esc(safeUrl(d.map_link))}" target="_blank" rel="noopener" style="color:var(--berry);font-weight:600">Open in Google Maps →</a>`;
+  $('c-phone').textContent=d.phone||'';
+  const tel=String(d.phone||'').replace(/[^\d+]/g,'');
+  if(tel)$('c-phone').href='tel:'+tel;
+  $('c-hours').textContent=d.hours||'';
+  $('footer').textContent=`© ${new Date().getFullYear()} ${name} ${tag} · Made with love`;
+
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}).catch(()=>{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));});
+</script>
+</body>
+</html>
