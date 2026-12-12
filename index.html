@@ -24,7 +24,7 @@ section{padding:100px 24px}
 header{position:sticky;top:0;z-index:50;background:rgba(43,20,38,.94);backdrop-filter:blur(8px);color:var(--bg);padding:14px 24px}
 header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand img{height:42px;width:auto;border-radius:8px}
+.brand img{height:48px;width:48px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(201,161,91,.6)}
 .brand span{font-family:'Playfair Display',serif;font-size:22px;font-weight:700}
 .brand em{color:var(--gold);font-weight:500}
 nav{display:flex;flex-wrap:wrap;gap:22px;font-size:14px}
@@ -38,7 +38,13 @@ nav a:hover::after{width:100%}
 /* hero */
 .hero{position:relative;padding:110px 24px 130px;overflow:hidden}
 .hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.28}
-.hero .wrap{position:relative}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero-logo{justify-self:center;width:min(440px,100%);aspect-ratio:1;border-radius:50%;overflow:hidden;animation:float 6s ease-in-out infinite,glow 3s ease-in-out infinite}
+.hero-logo img{width:100%;height:100%;object-fit:cover;display:block;animation:zoomin 1.4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes glow{0%,100%{box-shadow:0 0 30px rgba(201,161,91,.35)}50%{box-shadow:0 0 70px rgba(231,183,200,.55)}}
+@keyframes zoomin{from{opacity:0;transform:scale(.8) rotate(-8deg)}to{opacity:1;transform:none}}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero-logo{width:min(320px,80%);grid-row:1}}
 .hero h1{margin:0;font-family:'Playfair Display',serif;font-size:clamp(44px,7vw,92px);line-height:1.02;max-width:820px}
 .hero h1 em{color:var(--pink);font-weight:500}
 .hero p.lead{margin:26px 0 0;font-size:18px;line-height:1.6;color:var(--soft);max-width:560px}
@@ -133,6 +139,7 @@ footer{background:var(--plum);color:var(--soft);padding:28px 24px;text-align:cen
   <div class="fly" style="top:60px;right:12%" aria-hidden="true" id="fly1"></div>
   <div class="fly" style="bottom:70px;left:6%;opacity:.5;animation-delay:-3s" aria-hidden="true" id="fly2"></div>
   <div class="wrap">
+   <div>
     <p class="kicker up" style="color:var(--gold);margin-bottom:18px" id="hero-kicker"></p>
     <h1 class="up" style="animation-delay:.15s" id="hero-title"></h1>
     <p class="lead up" style="animation-delay:.3s" id="hero-text"></p>
@@ -140,6 +147,8 @@ footer{background:var(--plum);color:var(--soft);padding:28px 24px;text-align:cen
       <a class="btn btn-gold" id="book1" href="#contact">Book an appointment</a>
       <a class="btn btn-line" href="#services">See our services</a>
     </div>
+   </div>
+   <div class="hero-logo" id="hero-logo" hidden></div>
   </div>
 </section>
 
@@ -158,7 +167,7 @@ footer{background:var(--plum);color:var(--soft);padding:28px 24px;text-align:cen
     <div class="reveal"><h2 style="margin:0;font-size:40px">Why clients love <em style="color:var(--berry)" id="why-name">Beautifly</em></h2></div>
     <div class="reveal"><h3>Hygiene first</h3><p>Sanitised tools and fresh towels for every client, every time.</p></div>
     <div class="reveal"><h3>Trusted products</h3><p>Quality skin and hair products chosen for your skin type.</p></div>
-    <div class="reveal"><h3>Bridal specialists</h3><p>Trial sessions and full-day packages for your big day.</p></div>
+    <div class="reveal"><h3>Dance &amp; bridal specialists</h3><p>Bharathanatyam arangetram makeup, costumes and full bridal packages.</p></div>
   </div>
 </div>
 
@@ -209,10 +218,14 @@ const ICONS = {
   'nail':'M8 21V9a4 4 0 0 1 8 0v12M8 13h8',
   'thread':'M3 12c3-4 6-4 9 0s6 4 9 0M3 7c3-3 6-3 9 0',
   'mehendi':'M12 21c-4-3-7-6-7-10a7 7 0 0 1 14 0c0 4-3 7-7 10zM12 8v6M9 11h6',
+  'costume':'M12 4a2 2 0 1 1 2 2c-1 .4-2 1-2 2M12 8L3 15a1 1 0 0 0 .6 1.8h16.8A1 1 0 0 0 21 15z',
+  'dance':'M13 4a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM8 8l4-1 4 2 3-3M12 7l-1 6 4 3 1 5M11 13l-4 3-2 4',
   'spa':'M4 14h16M6 14c0 4 3 6 6 6s6-2 6-6M9 4c0 2 2 2 2 4M14 4c0 2 2 2 2 4'
 };
 function pickIcon(name){
   const n=(name||'').toLowerCase();
+  if(n.includes('rental')||n.includes('costume'))return ICONS.costume;
+  if(n.includes('bharat')||n.includes('dance')||n.includes('arangetram'))return ICONS.dance;
   if(n.includes('bridal'))return ICONS.bridal;
   if(n.includes('spa')||n.includes('treat'))return ICONS.spa;
   if(n.includes('hair'))return ICONS.hair;
@@ -233,7 +246,8 @@ fetch('data/site.json?v='+Date.now()).then(r=>r.json()).then(d=>{
   document.title=name+' '+tag;
   $('brand').innerHTML=(img(d.logo)?`<img src="${esc(img(d.logo))}" alt="${esc(name)} logo">`:bfly(34,'#C9A15B','#E7B7C8',.5))+`<span>${esc(name)} <em>${esc(tag)}</em></span>`;
   $('why-name').textContent=name;
-  $('fly1').innerHTML=bfly(90,'#C9A15B','#E7B7C8',.5);
+  if(img(d.logo)){$('hero-logo').innerHTML=`<img src="${esc(img(d.logo))}" alt="${esc(name)} ${esc(tag)} logo">`;$('hero-logo').hidden=false;$('fly2').style.display='none';}
+  else $('fly1').innerHTML=bfly(90,'#C9A15B','#E7B7C8',.5);
   $('fly2').innerHTML=bfly(54,'#E7B7C8','#C9A15B',.7);
   if(d.offer_enabled&&d.offer_text){$('offer').textContent=d.offer_text;$('offer').hidden=false;}
   $('hero-kicker').textContent=d.hero_kicker||'';
