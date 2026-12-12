@@ -1,53 +1,63 @@
 {
   "shop_name": "Beautifly",
-  "shop_tagline": "Beautycare",
-  "logo": "images/BeautiFly Beauty and Dance Emblem.png",
-  "hero_kicker": "Hair · Skin · Bridal · Nails",
+  "shop_tagline": "Beauty Care",
+  "logo": "images/logo.jpg",
+  "hero_kicker": "Makeup · Dance Costumes · Bharathanatyam · Costume Rentals",
   "hero_title": "Let your beauty",
   "hero_title_highlight": "take flight.",
-  "hero_text": "Beautifly Beautycare is your neighbourhood salon for hair styling, facials, bridal makeup, nails and more — gentle hands, clean tools and a look that feels like you.",
+  "hero_text": "Beautifly Beauty Care is your one stop for bridal and party makeup, Bharathanatyam dance makeup and dressing, and dance costumes to buy or rent — gentle hands, rich colours and a look that feels like you.",
+  "hero_image": "",
   "services": [
-    {
-      "name": "Hair Cut & Styling",
-      "description": "Trendy cuts, blow-dry, straightening and curls for every occasion.",
-      "price": "From [YOUR PRICE]"
-    },
-    {
-      "name": "Facials & Cleanup",
-      "description": "Deep cleansing, glow and anti-tan facials for fresh, healthy skin.",
-      "price": "From [YOUR PRICE]"
-    },
     {
       "name": "Bridal Makeup",
       "description": "Full bridal looks, trials, saree draping and hairdo for your big day.",
-      "price": "From [YOUR PRICE]"
+      "price": "From [YOUR PRICE]",
+      "photo": ""
     },
     {
-      "name": "Party Makeup",
-      "description": "Elegant makeup for parties, functions and photoshoots.",
-      "price": "From [YOUR PRICE]"
+      "name": "Party & Function Makeup",
+      "description": "Elegant makeup for parties, functions, puberty ceremonies and photoshoots.",
+      "price": "From [YOUR PRICE]",
+      "photo": ""
     },
     {
-      "name": "Manicure & Pedicure",
-      "description": "Relaxing hand and foot care with nail shaping and polish.",
-      "price": "From [YOUR PRICE]"
+      "name": "Bharathanatyam Makeup & Dressing",
+      "description": "Traditional dance makeup, hairdo, jewellery and dressing for performances and arangetrams.",
+      "price": "From [YOUR PRICE]",
+      "photo": ""
     },
     {
-      "name": "Threading & Waxing",
-      "description": "Neat eyebrow shaping, face threading and smooth waxing.",
-      "price": "From [YOUR PRICE]"
+      "name": "Dance Costumes",
+      "description": "Bharathanatyam and classical dance costumes in rich silk colours, stitched to fit.",
+      "price": "From [YOUR PRICE]",
+      "photo": ""
+    },
+    {
+      "name": "Costume Rentals",
+      "description": "Rent dance and function costumes for shows, school events and arangetrams.",
+      "price": "From [YOUR PRICE]",
+      "photo": ""
+    },
+    {
+      "name": "Hair Styling",
+      "description": "Bridal buns, flower hairdos, braids and styling for every occasion.",
+      "price": "From [YOUR PRICE]",
+      "photo": ""
+    },
+    {
+      "name": "Facials & Skin Care",
+      "description": "Glow and cleanup facials to prep your skin before makeup.",
+      "price": "From [YOUR PRICE]",
+      "photo": ""
     },
     {
       "name": "Mehendi",
-      "description": "Beautiful bridal and festive henna designs for hands and feet.",
-      "price": "From [YOUR PRICE]"
-    },
-    {
-      "name": "Hair Spa & Treatment",
-      "description": "Nourishing hair spa, hair fall and dandruff treatments.",
-      "price": "From [YOUR PRICE]"
+      "description": "Bridal and festive henna designs for hands and feet.",
+      "price": "From [YOUR PRICE]",
+      "photo": ""
     }
   ],
+  "gallery": [],
   "offer_enabled": false,
   "offer_text": "Festive offer: 20% off on all facials this month!",
   "instagram": "https://instagram.com/",
@@ -59,5 +69,6 @@
   "whatsapp_number": "94770000000",
   "address": "[YOUR SHOP ADDRESS]",
   "phone": "[YOUR NUMBER]",
-  "hours": "[YOUR HOURS]"
+  "hours": "[YOUR HOURS]",
+  "map_link": ""
 }
